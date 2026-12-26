@@ -29,6 +29,7 @@ FOFFICE = HERE.parent / "foffice/target/debug/foffice"
 MAC_FONTS = [
     Path("/System/Library/Fonts/Supplemental"),
     Path("/Applications/Microsoft Word.app/Contents/Resources/DFonts"),
+    Path("/System/Library/Fonts"),
 ]
 
 # largest distances from Word in points, down the page and sideways.
@@ -99,6 +100,8 @@ def render(foffice: Path, batch: list[Job]) -> None:
     fonts += [*MAC_FONTS, HERE / "fonts/segoe"]
     command = [foffice, "convert", "--overwrite", "--to", "pdf", "--format", "quiet", "-j", "1"]
     command += ["--target", f"word-{first.system}", *first.options]
+    # fonts that the user installs later were not there for Word.
+    command += ["--no-system-fonts"]
     for folder in fonts:
         command += ["--fonts", folder]
     command += ["--outdir", first.rendering.parent, *(job.source for job in batch)]

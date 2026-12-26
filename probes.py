@@ -138,12 +138,41 @@ def bars() -> Iterator[tuple[str, str]]:
     }
     for name, form in forms.items():
         # a wrong height moves the text below it.
-        for size in (20, 24, 36):
+        for size in (12, 16, 18, 20, 21, 22, 24, 26, 28, 32, 36):
             body = "".join(display(form(math(x, size))) + text("N") for x in ("x", "y", "f", "Q"))
             yield f"{name}_{size}", text("N") + body
 
 
-TOPICS = {"pieces": pieces, "leading": leading, "bars": bars}
+def structures() -> Iterator[tuple[str, str]]:
+    """Structures around letters of other sizes than their equation."""
+
+    def of(name: str, *parts: str, props: str = "") -> str:
+        settings = props and f"<m:{name}Pr>{props}</m:{name}Pr>"
+        return f"<m:{name}>{settings}{''.join(parts)}</m:{name}>"
+
+    def part(name: str, body: str) -> str:
+        return f"<m:{name}>{body}</m:{name}>"
+
+    hidden = '<m:degHide m:val="1"/>'
+    forms = {
+        "accent": lambda x: of("acc", part("e", x), props='<m:chr m:val="\u0307"/>'),
+        "box": lambda x: of("box", part("e", x)),
+        "brace": lambda x: of("groupChr", part("e", x)),
+        "delimiter": lambda x: of("d", part("e", x)),
+        "fraction": lambda x: of("f", part("num", x), part("den", x)),
+        "function": lambda x: of("func", part("fName", x), part("e", x)),
+        "limit": lambda x: of("limLow", part("e", x), part("lim", x)),
+        "phantom": lambda x: of("phant", part("e", x)),
+        "root": lambda x: of("rad", part("deg", ""), part("e", x), props=hidden),
+        "script": lambda x: of("sSup", part("e", x), part("sup", x)),
+    }
+    for name, form in forms.items():
+        for size in (12, 20, 24, 26):
+            body = "".join(display(form(math(x, size))) + text("N") for x in ("x", "y", "f", "Q"))
+            yield f"{name}_{size}", text("N") + body
+
+
+TOPICS = {"pieces": pieces, "leading": leading, "bars": bars, "structures": structures}
 
 
 def main() -> None:

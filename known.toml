@@ -45,7 +45,3 @@
 "pieces__i_24" = "Word for Mac measures a line wrong when a piece of 256 units ends inside a letter"
 "pieces__i_inside" = "Word for Mac measures a line wrong when a piece of 256 units ends inside a letter"
 "pieces__x_inside" = "Word for Mac measures a line wrong when a piece of 256 units ends inside a letter"
-"bars__both_20" = "open: one dot too high for 10 pt letters at a bar in a 12 pt equation"
-"bars__over_20" = "open: one dot too high for 10 pt letters at a bar in a 12 pt equation"
-"bars__twice_20" = "open: one dot too high for 10 pt letters at a bar in a 12 pt equation"
-"bars__under_20" = "open: one dot too high for 10 pt letters at a bar in a 12 pt equation"
