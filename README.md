@@ -3,7 +3,7 @@
 Compares the pages of [`foffice`](https://github.com/audivir/f-office) with the pages of Microsoft Word for Windows and Word for Mac, letter by letter.
 
 - `corpus/in` holds the synthetic documents, `corpus/win` and `corpus/mac` the PDFs that both Words print from them. Documents with tracked changes have one PDF for each balloon setting (`_mode0`, `_mode1`, and `_mode2`).
-- `known.toml` lists the differences that stay, with their reasons.
+- `known.toml` lists the known differences with their reasons: errors of Word that `foffice` does not copy, and open ones.
 
 A document is right when every letter stands within 0.6 pt down the page and 0.8 pt sideways of its place in Word, or when the printed ink does.
 

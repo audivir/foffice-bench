@@ -112,7 +112,7 @@ def pieces() -> Iterator[tuple[str, str]]:
 
 def leading() -> Iterator[tuple[str, str]]:
     """Equations with letters of another size than the equation."""
-    for size in (16, 24, 36, 48, 72):
+    for size in (16, 18, 20, 21, 22, 24, 26, 28, 32, 36, 48, 72):
         for name, letters in (("low", "(y)"), ("flat", "x")):
             row = math(letters, size)
             yield f"matrix_{name}_{size}", text("N") + display(matrix(row, row, row)) + text("N")
@@ -120,7 +120,30 @@ def leading() -> Iterator[tuple[str, str]]:
             yield f"mixed_{name}_{size}", text("N") + display(math("a=") + row) + text("N")
 
 
-TOPICS = {"pieces": pieces, "leading": leading}
+def bars() -> Iterator[tuple[str, str]]:
+    """Bars and boxes around letters of several depths, which give their line its height."""
+
+    def bar(place: str, body: str) -> str:
+        return f'<m:bar><m:barPr><m:pos m:val="{place}"/></m:barPr><m:e>{body}</m:e></m:bar>'
+
+    def box(body: str) -> str:
+        return f"<m:borderBox><m:e>{body}</m:e></m:borderBox>"
+
+    forms = {
+        "over": lambda x: bar("top", x),
+        "under": lambda x: bar("bot", x),
+        "both": lambda x: bar("top", bar("bot", x)),
+        "twice": lambda x: bar("bot", bar("bot", x)),
+        "box": box,
+    }
+    for name, form in forms.items():
+        # a wrong height moves the text below it.
+        for size in (20, 24, 36):
+            body = "".join(display(form(math(x, size))) + text("N") for x in ("x", "y", "f", "Q"))
+            yield f"{name}_{size}", text("N") + body
+
+
+TOPICS = {"pieces": pieces, "leading": leading, "bars": bars}
 
 
 def main() -> None:
