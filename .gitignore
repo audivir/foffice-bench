@@ -1,0 +1,12 @@
+# fonts of Windows, which must not be distributed
+/fonts/
+
+# renderings of the last comparison
+/out/
+
+# windows packages
+/*.zip
+
+.DS_Store
+__pycache__/
+/.ruff_cache/
