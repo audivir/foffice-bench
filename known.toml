@@ -2,6 +2,7 @@
 # copy. The others are open.
 
 [win]
+"d13__dig11s_m15_off" = "foffice 0.16 steps the number of a too wide equation one dot further, past the page"
 "d54__w_merge_m15_off" = "Word draws boxes for the bar of a fraction that REF shows with MERGEFORMAT"
 "d55__w_merge_m15_off" = "Word draws boxes for the bar of a fraction that REF shows with MERGEFORMAT"
 "d56__m_twoletter_m15_off" = "Word draws boxes for the bar of a fraction that REF shows with MERGEFORMAT"
